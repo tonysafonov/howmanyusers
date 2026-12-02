@@ -1,7 +1,7 @@
 {
   "name": "howmanyusers",
   "version": "0.1.0",
-  "description": "How many users can your app hold? Load-test, profile and fix a backend Arjay-McCandless-style: a code pre-scan, two rented VPS, realistic users from analytics, 5-minute holds, CPU prices and profiles, a fix ladder, a chaos test, an honest report.",
+  "description": "Find how many users your backend can sustain with Arjay McCandless’s load-testing method. Run a code pre-scan or simulate real user journeys, confirm capacity with a five-minute hold, and profile bottlenecks.",
   "author": {
     "name": "Anton Safonov",
     "url": "https://tonysafonov.com"

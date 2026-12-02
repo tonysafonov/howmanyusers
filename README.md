@@ -1,11 +1,11 @@
 # howmanyusers
 
-**How many users can your app actually hold?** Find out before launch, not during it.
+**How many users can your app hold?**
 
-A Claude Code skill that load-tests your backend the way Arjay McCandless scores servers in his
-"how many users can a $12 server hold" videos: two rented boxes in one datacenter, a realistic user built from your
-analytics, 5-minute holds judged on p95 < 500 ms, p99 < 1 s and < 1 % errors. Then it finds out why the number isn't
-higher, fixes it one step at a time, and writes it up so a stranger can check it.
+Load-test your backend with Claude Code. Simulate realistic user journeys, find the highest load your app
+can sustain for five minutes, and profile what slows it down.
+
+Inspired by [Arjay McCandless’s “How Many Users Can a $12 Server Handle?”](https://www.youtube.com/watch?v=GFtFIxrAjIs&t=134s).
 
 > "It should be fine" is not a capacity plan.
 
@@ -59,6 +59,12 @@ each fix was actually worth (including the ones that weren't).
 generator on the same box measures itself. Every rule the skill won't break (below) is one of those mistakes we made.
 
 ## What it found so far
+
+**Starter Bench.** We implemented the same Conduit app in nine GitHub starters, including T3, Django,
+Loco, and JHipster. Our first T3 port counted favorites across the entire table for a page of articles.
+It missed the latency target at 10 simulated users. After counting only favorites for the articles on
+that page, the corrected port held 780 users for five minutes. The pilots used Arjay’s `conduit-loadgen`.
+[See the benchmarks, source code, and raw results](https://github.com/tonysafonov/starter-bench).
 
 **A Python framework, 220 → 1,400 users on the same 2-vCPU box** ([gramkit](https://github.com/tonysafonov/gramkit),
 Arjay's multicore Conduit benchmark). No new hardware, just profiling under load:
