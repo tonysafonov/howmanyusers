@@ -9,6 +9,8 @@ Inspired by [Arjay McCandless’s “How Many Users Can a $12 Server Handle?”]
 
 > "It should be fine" is not a capacity plan.
 
+[See how nine starters performed in the benchmark](#starter-bench-results).
+
 ## Install
 
 <details open>
@@ -58,13 +60,35 @@ each fix was actually worth (including the ones that weren't).
 **#4: Load tests that lie.** Fast errors look like capacity, numbers from different days don't compare, and a load
 generator on the same box measures itself. Every rule the skill won't break (below) is one of those mistakes we made.
 
-## What it found so far
+## Starter Bench results
 
-**Starter Bench.** We implemented the same Conduit app in nine GitHub starters, including T3, Django,
-Loco, and JHipster. Our first T3 port counted favorites across the entire table for a page of articles.
-It missed the latency target at 10 simulated users. After counting only favorites for the articles on
-that page, the corrected port held 780 users for five minutes. The pilots used Arjay’s `conduit-loadgen`.
-[See the benchmarks, source code, and raw results](https://github.com/tonysafonov/starter-bench).
+We implemented the same RealWorld Conduit app in nine GitHub starters and tested them one at a time
+on a two-vCPU server in November and December 2026. A separate loader ran Arjay McCandless’s
+`conduit-loadgen`. Each score is the highest observed five-minute hold with p95 under 500 ms,
+p99 under 1,000 ms, and errors under 1%.
+
+| Starter | Run (UTC) | Users held | Req/s | p95 | p99 | Errors |
+|---|---|---:|---:|---:|---:|---:|
+| [Full Stack FastAPI Template](https://github.com/tonysafonov/starter-bench/blob/main/results/2026-11-17/fastapi-template.txt) | Nov 17 | 810 | 209.7 | 416.8 ms | 671.2 ms | 0.00% |
+| [NestJS Boilerplate](https://github.com/tonysafonov/starter-bench/blob/main/results/2026-11-17/nest-boilerplate.txt) | Nov 17 | 1,500 | 392.8 | 122.2 ms | 401.7 ms | 0.00% |
+| [Full Stack FastAPI Template repeat](https://github.com/tonysafonov/starter-bench/blob/main/results/2026-11-29/fastapi-template-810.txt) | Nov 29 | 810 | 212.1 | 261.4 ms | 547.3 ms | 0.00% |
+| [Next.js SaaS Starter](https://github.com/tonysafonov/starter-bench/blob/main/results/2026-11-30/saas-starter-summary.txt) | Nov 30 | 1,100 | 287.3 | 237.8 ms | 393.7 ms | 0.00% |
+| [T3 with the favorites fix](https://github.com/tonysafonov/starter-bench/blob/main/results/2026-11-30/t3-app-summary.txt) | Nov 30 | 780 | 112.2 | 313.1 ms | 506.4 ms | 0.00% |
+| [Cookiecutter Django](https://github.com/tonysafonov/starter-bench/blob/main/results/2026-11-30/django-cookiecutter-summary.txt) | Nov 30 | 540 | 134.9 | 469.5 ms | 619.5 ms | 0.00% |
+| [Loco](https://github.com/tonysafonov/starter-bench/blob/main/results/2026-11-30/loco/SUMMARY.txt) | Nov 30 | 4,800 | 1,248.3 | 249.9 ms | 369.2 ms | 0.00% |
+| [JHipster](https://github.com/tonysafonov/starter-bench/blob/main/results/2026-11-30/jhipster/SUMMARY.txt) | Nov 30 | 3,300 | 863.5 | 282.6 ms | 606.2 ms | 0.00% |
+| [Clean Architecture rerun](https://github.com/tonysafonov/starter-bench/blob/main/results/2026-12-01/clean-architecture/SUMMARY.txt) | Dec 1 | 1,900 | 492.3 | 209.7 ms | 905.7 ms | 0.00% |
+| [go-base with password login](https://github.com/tonysafonov/starter-bench/blob/main/results/2026-12-01/go-base/SUMMARY.txt) | Dec 1 | 1,100 | 290.0 | 193.2 ms | 587.8 ms | 0.00% |
+
+In our first T3 port, the article-list query grouped the entire favorites table. That port missed the
+latency target at 10 simulated users. After limiting the count to the articles on the page, the
+corrected port held 780 users for five minutes.
+
+These were individual pilots with dated run conditions. Request rates depend on transport and batching.
+The [Starter Bench repository](https://github.com/tonysafonov/starter-bench) has the implementations,
+methods, conformance logs, and [raw results](https://github.com/tonysafonov/starter-bench/releases/tag/pilots-2026-12).
+
+## What it found so far
 
 **A Python framework, 220 → 1,400 users on the same 2-vCPU box** ([gramkit](https://github.com/tonysafonov/gramkit),
 Arjay's multicore Conduit benchmark). No new hardware, just profiling under load:
