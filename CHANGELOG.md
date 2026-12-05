@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-12-05)
+
+- The skill description now opens with the question it answers, so it reads well in the `/` menu.
+
 ## 0.1.0 (2026-11-08)
 
 First release as its own repo and Claude Code plugin (previously `perf-lab` in tony-skills).

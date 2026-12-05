@@ -1,6 +1,6 @@
 {
   "name": "howmanyusers",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find how many users your backend can sustain with Arjay McCandless’s load-testing method. Run a code pre-scan or simulate real user journeys, confirm capacity with a five-minute hold, and profile bottlenecks.",
   "author": {
     "name": "Anton Safonov",
