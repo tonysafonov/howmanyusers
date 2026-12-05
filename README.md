@@ -14,15 +14,18 @@ Inspired by [Arjay McCandless’s “How Many Users Can a $12 Server Handle?”]
 ## Install
 
 <details open>
-<summary><strong>Claude Code</strong> (one step, updates itself)</summary>
+<summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin install howmanyusers --marketplace tonysafonov/skills
+claude plugin marketplace add tonysafonov/skills
+claude plugin install howmanyusers@tonysafonov
 ```
 
-Or in a session: `/plugin install howmanyusers --marketplace tonysafonov/skills`. On Claude Code older than 2.1.275,
-add the marketplace first: `claude plugin marketplace add tonysafonov/skills`, then
-`claude plugin install howmanyusers@tonysafonov`.
+Then run `/howmanyusers:howmanyusers`, or ask in plain words. Claude Code prefixes plugin commands with the plugin
+name. On Claude Code 2.1.275+ the two steps are one: `claude plugin install howmanyusers --marketplace tonysafonov/skills`.
+
+**Updates:** Claude Code starts third-party marketplaces with auto-update off. Turn it on in `/plugin` →
+Marketplaces → tonysafonov → Enable auto-update, or update by hand with `claude plugin update howmanyusers@tonysafonov`.
 
 </details>
 
@@ -189,8 +192,9 @@ scripts.
 
 Arjay McCandless: the challenges, the scoring, and `realistic-load-test` (MIT), from which `lib.js`, `hold.js` and
 `staircase.js` are adapted (his licence is next to them in `skills/howmanyusers/scripts/k6/`). [k6](https://k6.io),
-[py-spy](https://github.com/benfred/py-spy). Previously published as `perf-lab`. More skills:
-[tonysafonov/skills](https://github.com/tonysafonov/skills).
+[py-spy](https://github.com/benfred/py-spy). Previously published as `perf-lab`.
+
+Part of [tonysafonov/skills](https://github.com/tonysafonov/skills): agent skills that measure before they claim.
 
 ## License
 
